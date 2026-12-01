@@ -13,7 +13,9 @@ H = {"apikey": key, "Authorization": f"Bearer {r.json()['access_token']}"}
 
 # 1) كل الجداول/الـ views اللي الـ API بيعرضها للحساب
 spec = requests.get(f"{base}/rest/v1/", headers=H, timeout=60).json()
-tables = sorted(spec.get("definitions", {}).keys())
+tables = ["analytics_profiles", "analytics_payments", "view_payments_with_profiles",
+          "profiles", "payments", "invoices", "user_roles", "app_roles",
+          "mfa_exemptions", "users", "cohorts", "learning_paths", "courses"]
 print(f"[{name}] exposed objects: {len(tables)}\n")
 
 # 2) جرّب القراءة من كل واحد
