@@ -20,5 +20,9 @@ r = requests.get(
     params={"select": "*", "limit": 1, "order": "created_at.desc"},
     timeout=60,
 )
+rows = r.json()
 print("HTTP", r.status_code)
-print(json.dumps(r.json(), ensure_ascii=False, indent=2))
+if isinstance(rows, list) and rows:
+    print(sorted(rows[0].keys()))
+else:
+    print(rows)
