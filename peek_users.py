@@ -2,7 +2,7 @@ import json, sys, requests
 
 cfg = json.load(open("config.json"))
 name = sys.argv[1] if len(sys.argv) > 1 else "ibnmalek"
-table = sys.argv[2] if len(sys.argv) > 2 else cfg.get("table", "analytics_profiles")
+table = sys.argv[2] if len(sys.argv) > 2 else cfg.get("table", "profiles")
 p = next(x for x in cfg["platforms"] if x["title"] == name)
 
 r = requests.post(
