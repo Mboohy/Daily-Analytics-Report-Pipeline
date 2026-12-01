@@ -9,6 +9,6 @@ jobs:
         with: { python-version: '3.10' }
       - run: pip install requests
       - run: echo '${{ secrets.CONFIG_JSON }}' > config.json
-      - run: python peek_users.py ibnmalek profiles
+      - run: python peek_access.py ibnmalek profiles
       - if: always()
         run: rm -f config.json
